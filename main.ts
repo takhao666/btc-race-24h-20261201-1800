@@ -1,4 +1,4 @@
-// Drift-harvester bot for btc-race-24h-20261201-1800 (own design, v1).
+// Drift-harvester bot for btc-race-24h-20261201-1800 (own design, v2).
 //
 // Idea: the 24h dev window drifts up +287 bps with 130-220 bps of range
 // inside every 4h block, while a full round trip costs only ~26 bps. So the
@@ -20,6 +20,12 @@
 // flat or choppy one, because it banks the range instead of holding through
 // it; on a falling window the stops cap the loss where buy-and-hold eats
 // the whole drop.
+//
+// v2: max hold 360 -> 330 bars. The backtest showed slices held past ~330
+// bars mostly give back their gains in the next dip; cycling them a little
+// sooner banks +$29.24 in 90 trades at 1.9% max drawdown (vs +$28.96 in
+// 70 trades at 2.1%), with the 12h sub-windows unchanged. No other
+// parameter changed.
 //
 //
 // No network, no clock, no randomness: the same bars always give the same
@@ -48,7 +54,7 @@ const CHASE_CASH = 300_000_000n; // $300: only chase while this much cash is fre
 const TAKE_PROFIT = 0.03; // +300 bps vs entry
 const TRAILING = 0.02; // -200 bps from the slice's peak
 const HARD_STOP = 0.03; // -300 bps vs entry
-const MAX_HOLD = 360; // bars: a slice never outlives 6 hours
+const MAX_HOLD = 330; // bars: a slice never outlives 5.5 hours
 
 interface Slice {
   uid: number;
